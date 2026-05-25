@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vijayalaxmi Goudar | Portfolio</title>
+
+  <!-- FONT AWESOME -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(135deg,#ffffff,#fdf4ff,#f3e8ff);
+      color:#222;
+    }
+
+    /* HEADER */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h2{
+      color:#c026d3;
+      font-size:32px;
+    }
+
+    nav a{
+      text-decoration:none;
+      margin-left:20px;
+      color:#333;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#c026d3;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      color:#a21caf;
+      margin-bottom:15px;
+    }
+
+    .hero-text h3{
+      font-size:30px;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    /* BUTTONS */
+
+    .btn{
+      display:inline-block;
+      padding:13px 28px;
+      background:#c026d3;
+      color:white;
+      border-radius:30px;
+      text-decoration:none;
+      margin:10px 10px 10px 0;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#7e22ce;
+      transform:translateY(-5px);
+    }
+
+    /* PROFILE IMAGE */
+
+    .hero-image{
+      flex:1;
+      text-align:center;
+    }
+
+    .hero-image img{
+      width:320px;
+      height:320px;
+      object-fit:cover;
+      border-radius:50%;
+      border:8px solid #d946ef;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* SOCIAL */
+
+    .socials{
+      margin-top:25px;
+    }
+
+    .socials a{
+      color:#c026d3;
+      font-size:28px;
+      margin-right:18px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      color:#7e22ce;
+      transform:translateY(-5px);
+    }
+
+    /* TITLES */
+
+    .title{
+      text-align:center;
+      font-size:42px;
+      color:#a21caf;
+      margin-bottom:40px;
+    }
+
+    /* ABOUT */
+
+    .about-box{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      line-height:1.9;
+      font-size:18px;
+    }
+
+    /* SKILLS */
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .skill{
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      transform:translateY(-8px);
+      background:#f5d0fe;
+    }
+
+    /* PROJECTS */
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      color:#a21caf;
+      margin-bottom:12px;
+    }
+
+    .card-content p{
+      line-height:1.7;
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .contact-box p{
+      margin-bottom:18px;
+      font-size:18px;
+    }
+
+    .contact-box i{
+      color:#c026d3;
+      margin-right:10px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#a21caf;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:40px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <h2>Vijayalaxmi</h2>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <div class="hero-text">
+
+    <h1>Vijayalaxmi Goudar</h1>
+
+    <h3>Electronics & Instrumentation Engineering Student</h3>
+
+    <p>
+      Passionate EIE student at Bangalore Institute of Technology, Bengaluru.
+      Interested in IoT, embedded systems, electronics,
+      programming, and modern web technologies.
+    </p>
+
+    <!-- RESUME BUTTON -->
+
+    <a href="https://drive.google.com/file/d/12NH2n7miYwggxk0Vimj4BL9rzIZf20h5/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Open Resume
+
+    </a>
+
+    <!-- CERTIFICATE 1 -->
+
+    <a href="https://drive.google.com/file/d/1PS8-l-CobSH2Zym0RFD4B-CQknIqvBhd/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Certificate 1
+
+    </a>
+
+    <!-- CERTIFICATE 2 -->
+
+    <a href="https://drive.google.com/file/d/11YIDekIFvIUWxrzJxpJ1uMfw5LeSj6gt/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Certificate 2
+
+    </a>
+
+    <!-- SOCIAL -->
+
+    <div class="socials">
+
+      <a href="https://www.linkedin.com/in/vijayalaxmi-goudar"
+      target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+
+      <a href="https://github.com/" target="_blank">
+        <i class="fab fa-github"></i>
+      </a>
+
+      <a href="https://instagram.com/vijjigouda_r"
+      target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="mailto:vijayalaxmigoudar04@gmail.com">
+        <i class="fas fa-envelope"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- PROFILE IMAGE -->
+
+  <div class="hero-image">
+
+    <img src="profile.jpg" alt="Profile Photo">
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2 class="title">About Me</h2>
+
+  <div class="about-box">
+
+    <p>
+      I am Vijayalaxmi R Goudar, an Electronics & Instrumentation
+      Engineering student at Bangalore Institute of Technology, Bengaluru.
+    </p>
+
+    <br>
+
+    <p>
+      Skilled in C Programming, Python, HTML, CSS,
+      JavaScript, IoT systems, and embedded technologies.
+    </p>
+
+    <br>
+
+    <p>
+      Passionate about innovation, smart automation systems,
+      and modern technology solutions.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <h2 class="title">Skills</h2>
+
+  <div class="skills">
+
+    <div class="skill">C Programming</div>
+    <div class="skill">Python</div>
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">IoT</div>
+    <div class="skill">Embedded Systems</div>
+    <div class="skill">Arduino</div>
+    <div class="skill">Canva UI Design</div>
+    <div class="skill">Communication Skills</div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <h2 class="title">Projects</h2>
+
+  <div class="projects">
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>Smart Waste Management System</h3>
+
+        <p>
+          IoT-based waste management system using ultrasonic sensors
+          and ESP8266 for smart monitoring and automation.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>IoT Smart Bin</h3>
+
+        <p>
+          Smart bin monitoring and automation project using sensors
+          and embedded systems.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>Electronics Mini Projects</h3>
+
+        <p>
+          Developed sensor-based automation and electronics mini projects
+          using Arduino technology.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RESUME -->
+
+<section id="resume">
+
+  <h2 class="title">Resume</h2>
+
+  <div class="about-box">
+
+    <p>
+      Click below to view my resume:
+    </p>
+
+    <br>
+
+    <a href="https://drive.google.com/file/d/12NH2n7miYwggxk0Vimj4BL9rzIZf20h5/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Open Resume
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+  <h2 class="title">Certificates</h2>
+
+  <div class="about-box">
+
+    <p>
+      Click below to view my certificates:
+    </p>
+
+    <br>
+
+    <a href="https://drive.google.com/file/d/1PS8-l-CobSH2Zym0RFD4B-CQknIqvBhd/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Open Certificate 1
+
+    </a>
+
+    <a href="https://drive.google.com/file/d/11YIDekIFvIUWxrzJxpJ1uMfw5LeSj6gt/view?usp=sharing"
+    target="_blank"
+    class="btn">
+
+      Open Certificate 2
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <h2 class="title">Contact Me</h2>
+
+  <div class="contact-box">
+
+    <p>
+      <i class="fas fa-user"></i>
+      Vijayalaxmi Goudar
+    </p>
+
+    <p>
+      <i class="fas fa-phone"></i>
+      +91 8904854335
+    </p>
+
+    <p>
+      <i class="fas fa-envelope"></i>
+      vijayalaxmigoudar04@gmail.com
+    </p>
+
+    <p>
+      <i class="fas fa-location-dot"></i>
+      Bengaluru, Karnataka
+    </p>
+
+    <p>
+      <i class="fab fa-linkedin"></i>
+      LinkedIn: Vijayalaxmi Goudar
+    </p>
+
+    <p>
+      <i class="fab fa-instagram"></i>
+      @vijjigouda_r
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 Vijayalaxmi Goudar | Portfolio Website
+
+</footer>
+
+</body>
+
+</html>
